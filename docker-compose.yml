@@ -1,0 +1,37 @@
+version: "3.8"
+
+services:
+  # Controlador
+  controller:
+    build: ./controller
+    hostname: controller
+    networks:
+      - sdn-net
+
+  # Switch 1
+  switch-1:
+    build: ./switch
+    hostname: switch-1
+    environment:
+      - HOSTNAME=switch-1
+      - SWITCH_ID=switch-1
+    networks:
+      - sdn-net
+    depends_on:
+      - controller
+
+  # Switch 2
+  switch-2:
+    build: ./switch
+    hostname: switch-2
+    environment:
+      - HOSTNAME=switch-2
+      - SWITCH_ID=switch-2
+    networks:
+      - sdn-net
+    depends_on:
+      - controller
+
+networks:
+  sdn-net:
+    driver: bridge
